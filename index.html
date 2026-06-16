@@ -1,0 +1,530 @@
+<html><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="" name="description"/>
+<meta content="" name="keywords"/>
+<base href=""/>
+<title>Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<link href="assets/css/style.css" rel="stylesheet"/>
+<link href="assets/css/middle_sections.css" rel="stylesheet"/>
+<link href="assets/css/anim-effects.css" rel="stylesheet"/>
+<link href="assets/css/components/header-8.css" rel="stylesheet"/>
+<link href="assets/css/components/footer-20.css" rel="stylesheet"/>
+<link href="assets/css/bootstrap.css" rel="stylesheet"/>
+<link href="assets/css/plugins.css" rel="stylesheet"/>
+<link href="assets/css/custom-Imports.css" rel="stylesheet"/>
+<link href="assets/css/custom/editmode.css" rel="stylesheet"/>
+<link href="assets/css/resonsive.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" rel="stylesheet"/>
+<style>
+            :root {
+                --site-font: Rajdhani, sans-serif;
+            }
+            body, #wrapper, #wrapper * {
+                font-family: var(--site-font) !important;
+            }
+        </style>
+<style>
+
+.seo-modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:999999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.seo-modal-box{
+    width:100%;
+    max-width:550px;
+    background:#fff;
+    border-radius:14px;
+    overflow:hidden;
+    font-family:'Quicksand', sans-serif;
+}
+
+.seo-modal-header{
+    padding:18px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid #eee;
+}
+
+.seo-modal-header h3{
+    margin:0;
+    font-size:22px;
+    font-weight:700;
+}
+
+#closeSeoModal{
+    border:none;
+    background:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.seo-modal-body{
+    padding:22px;
+}
+
+.seo-modal-body label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.seo-modal-body textarea,
+.seo-modal-body input{
+    width:100%;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:18px;
+    outline:none;
+}
+
+.seo-modal-body textarea{
+    height:120px;
+    resize:none;
+}
+
+.seo-modal-footer{
+    padding:18px 22px;
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    border-top:1px solid #eee;
+}
+
+.seo-modal-footer button{
+    border:none;
+    padding:10px 22px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    color: #FFF;
+  background: #3b3b3b;
+}
+
+#saveSeoUpdate{
+    background:linear-gradient(135deg,#e39a4e,#fb1b1b);
+    color:#fff;
+}
+
+</style>
+<style id="aiModalSpinnerStyles">
+        .ai-modal-content {
+            position: relative;
+        }
+
+        /* Overlay blocks everything */
+        .ai-modal-spinner {
+            position: absolute;
+            inset: 0;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 20;
+            backdrop-filter: blur(1.5px);
+            pointer-events: auto; /* blocks modal */
+        }
+
+        /* Spinner itself should NOT intercept clicks */
+        .ai-modal-spinner * {
+            pointer-events: none;
+        }
+
+        /* Close button MUST be above overlay */
+        .ai-close {
+            align-self: flex-start;
+            margin-right: auto; /* push left */
+            margin-left: 0;
+            z-index: 30;
+        }
+
+
+        /* Spinner styling */
+        .ai-spinner {
+            width: 42px;
+            height: 42px;
+            border: 4px solid rgba(0,0,0,0.25);
+            border-top-color: #000;
+            border-radius: 50%;
+            animation: aiSpin 0.9s linear infinite;
+        }
+
+        @keyframes aiSpin {
+            to { transform: rotate(360deg); }
+        }
+
+    </style><style id="custom-alert-style">
+        .custom-alert-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 99997;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .custom-alert-backdrop.show {
+            opacity: 1;
+        }
+
+        .custom-alert-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -60%) scale(0.95);
+            opacity: 0;
+            z-index: 99998;
+            width: 100%;
+            max-width: 420px;
+            font-family: 'Quicksand', sans-serif;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .custom-alert-popup.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .custom-alert-content {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+            text-align: center;
+            padding: 30px 26px;
+        }
+
+        .custom-alert-message {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .custom-alert-popup.success .custom-alert-message {
+            color: #28a745;
+        }
+
+        .custom-alert-popup.error .custom-alert-message {
+            color: #dc3545;
+        }
+
+        .custom-alert-ok-btn {
+            background: linear-gradient(135deg, #e39a4e, #fb1b1b);
+            color: #fff;
+            border: none;
+            padding: 10px 36px;
+            border-radius: 230px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .custom-alert-ok-btn:hover {
+            opacity: 0.9;
+        }
+
+        body.custom-alert-open {
+            overflow: hidden;
+        }
+    </style>
+<style>
+
+.seo-modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:999999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.seo-modal-box{
+    width:100%;
+    max-width:550px;
+    background:#fff;
+    border-radius:14px;
+    overflow:hidden;
+    font-family:'Quicksand', sans-serif;
+}
+
+.seo-modal-header{
+    padding:18px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid #eee;
+}
+
+.seo-modal-header h3{
+    margin:0;
+    font-size:22px;
+    font-weight:700;
+}
+
+#closeSeoModal{
+    border:none;
+    background:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.seo-modal-body{
+    padding:22px;
+}
+
+.seo-modal-body label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.seo-modal-body textarea,
+.seo-modal-body input{
+    width:100%;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:18px;
+    outline:none;
+}
+
+.seo-modal-body textarea{
+    height:120px;
+    resize:none;
+}
+
+.seo-modal-footer{
+    padding:18px 22px;
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    border-top:1px solid #eee;
+}
+
+.seo-modal-footer button{
+    border:none;
+    padding:10px 22px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    color: #FFF;
+  background: #3b3b3b;
+}
+
+#saveSeoUpdate{
+    background:linear-gradient(135deg,#e39a4e,#fb1b1b);
+    color:#fff;
+}
+
+</style>
+</head>
+<body class="" style="">
+<div class="" id="wrapper" style="pointer-events: auto;">
+<div class="" data-src="header.html" id="header"></div>
+<div class="" id="mainPageContent"><section class="section-wrapper about-23-section-wrapper" id="section-laclnr7pv3">
+<div class="container">
+<div class="row">
+<!-- Left Image + Video Button -->
+<div class="col-sm-6 text-center">
+<div class="about-23-video-wrap">
+<img alt="About Us" class="img-responsive updateImg" src="assets/images/about-23.jpg?v=1781595339?v=1781595498"/>
+<a class="about-23-video-btn" href="#" style="cursor: pointer;"><i class="ri-play-fill"></i></a>
+</div>
+</div>
+<!-- Right Content -->
+<div class="col-sm-6">
+<div class="about-23-content">
+<h4 class="">OUR COMPANY</h4>
+<h2 class="about-23-heading">Engineering Superior Insulated Water Campers</h2>
+<p class="about-23-description">
+						When you choose a custom camper, we ensure precision‑engineered insulation for optimal water storage.
+						Our veteran engineers and advanced manufacturing processes deliver unmatched durability and efficiency.
+					</p>
+<ul class="about-23-features">
+<li class=""><i class="ri-arrow-right-s-fill"></i> 2,000+ units produced (and production continues expanding)</li>
+<li class=""><i class="ri-arrow-right-s-fill"></i> Innovative design integrating thermal insulation and water management
+						</li>
+<li class=""><i class="ri-arrow-right-s-fill"></i> Compact modules engineered for diverse expedition teams
+						</li>
+<li class=""><i class="ri-arrow-right-s-fill"></i> 1,800+ installations deployed across 30 international markets
+						</li>
+</ul>
+<div class="about-23-buttons">
+<a class="btn btn-read" href="#" style="cursor: pointer;">Learn More</a>
+<a class="btn btn-contact" href="#" style="cursor: pointer;">Get in Touch</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section class="section-wrapper blog-16" id="section-rcr0oh0kgy">
+<div class="container">
+<div class="text-center blog-16-heading">
+<p class="blog-16-subtitle">Our Blogs</p>
+<h2 class="blog-16-title">Recent Articles &amp; Posts</h2>
+<p class="blog-16-desc">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+            </p>
+</div>
+<div class="row blog-16-row">
+<!-- Left Large Blog -->
+<div class="col-md-6">
+<div class="blog-16-card blog-16-card-large">
+<img alt="Travel" class="img-responsive updateImg" src="assets/images/blog-16-1.jpg"/>
+<div class="blog-16-content">
+<p class="blog-16-meta">
+                            Admin    Feb 2023    12 Comment
+                        </p>
+<h3 class="blog-16-card-title">10 Best Places to Visit in Dalhousie, Himachal</h3>
+<p class="blog-16-card-text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+                            labore
+                            et dolore magna aliqua.
+                        </p>
+<a class="blog-16-btn" href="#" style="cursor: pointer;">Read more →</a>
+</div>
+</div>
+</div>
+<!-- Right Small Blogs -->
+<div class="col-md-6">
+<!-- Blog 1 -->
+<div class="blog-16-card blog-16-card-small clearfix">
+<div class="col-sm-5 col-xs-12">
+<img alt="Travel" class="img-responsive updateImg" src="assets/images/blog-16-2.jpg"/>
+</div>
+<div class="col-sm-7 col-xs-12 blog-16-small-content">
+<p class="blog-16-meta">Admin    Feb 2023    17 Comment</p>
+<h4 class="blog-16-card-title">Booking a trip during Corona wise advise</h4>
+<a class="blog-16-btn" href="#" style="cursor: pointer;">Read more →</a>
+</div>
+</div>
+<!-- Blog 2 -->
+<div class="blog-16-card blog-16-card-small clearfix">
+<div class="col-sm-5 col-xs-12">
+<img alt="Travel" class="img-responsive updateImg" src="assets/images/blog-16-3.jpg"/>
+</div>
+<div class="col-sm-7 col-xs-12 blog-16-small-content">
+<p class="blog-16-meta">Admin    Feb 2023    3 Comment</p>
+<h4 class="blog-16-card-title">Jim Morrison advises turning out the lights</h4>
+<a class="blog-16-btn" href="#" style="cursor: pointer;">Read more →</a>
+</div>
+</div>
+<!-- Blog 3 -->
+<div class="blog-16-card blog-16-card-small clearfix">
+<div class="col-sm-5 col-xs-12">
+<img alt="Travel" class="img-responsive updateImg" src="assets/images/blog-16-4.jpg"/>
+</div>
+<div class="col-sm-7 col-xs-12 blog-16-small-content">
+<p class="blog-16-meta">Admin    Mar 2023    5 Comment</p>
+<h4 class="blog-16-card-title">Exploring the beauty of Bali’s hidden beaches</h4>
+<a class="blog-16-btn" href="#" style="cursor: pointer;">Read more →</a>
+</div>
+</div>
+<!-- Blog 4 -->
+<div class="blog-16-card blog-16-card-small clearfix">
+<div class="col-sm-5 col-xs-12">
+<img alt="Travel" class="img-responsive updateImg" src="assets/images/blog-16-5.jpg"/>
+</div>
+<div class="col-sm-7 col-xs-12 blog-16-small-content">
+<p class="blog-16-meta">Admin    Apr 2023    9 Comment</p>
+<h4 class="blog-16-card-title">A traveler’s guide to the Swiss Alps adventure</h4>
+<a class="blog-16-btn" href="#" style="cursor: pointer;">Read more →</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Go To Top -->
+<div class="blog-16-gototop">
+<span class="">Go To Top</span>
+</div>
+</section>
+</div>
+<div class="" data-src="footer.html" id="footer"></div>
+</div>
+<a class="whatsapp-float" href="https://wa.me/" style="cursor: pointer;" target="_blank">
+<i class="ri-whatsapp-line"></i>
+</a>
+<script src="assets/js/jquery.js"></script>
+<script src="assets/js/middle-section.js"></script>
+<script src="assets/js/init.js"></script>
+<script src="assets/js/plugins.js"></script>
+<script src="assets/js/jquery.main.js"></script>
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/Observer.min.js"></script>
+<script src="assets/js/gsap.effects.js"></script>
+<script src="assets/js/common_js/send_email.js"></script>
+<script src="assets/js/common_js/html_image_editor.js"></script>
+<script src="assets/js/common_js/windows_postmessage.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+                        $(function () {
+
+                            /* Start code to load js and css files properly on local server or production server: NOte: this is the workwround, need to fix this */
+                            loadHeaderFooter("header", "/media/projects/fitnessbuddy/fitnessbuddy/header.html");
+                            loadHeaderFooter("footer", "/media/projects/fitnessbuddy/fitnessbuddy/footer.html");
+                            /*  End code */
+
+
+                            /*  Start code to load js and css files properly on Githubpages  */
+                            loadHeaderFooter("header", "header.html");
+                            loadHeaderFooter("footer", "footer.html");
+                            /* End code */
+
+                            function getCurrentFile() {
+                                let file = new URLSearchParams(location.search).get("srcReq")
+                                    || location.pathname.split("/").pop()
+                                    || "index.html";
+
+                                if (!file.includes(".")) file += ".html";
+
+                                return file.toLowerCase();
+                            }
+
+                            function loadHeaderFooter(id, file) {
+                                $("#" + id).load(file, function (_, status) {
+                                    if (status === "error") return;
+                                    const targetid = $("#" + id);
+                                    targetid.find("a").addClass("edit-site");
+                                    if (id !== "header") return;
+                                    let current = getCurrentFile();
+
+                                    // Show / hide sections
+                                    targetid.find(".main-header-section").toggle(current === "index.html");
+                                    targetid.find(".header-breadcrumb-section").toggle(current !== "index.html");
+                                    // Match page name
+                                    let name = "";
+                                    targetid.find(".main-navigation a").each(function () {
+                                        let href = ($(this).attr("href") || "").split("/").pop().toLowerCase();
+                                        if (href === current) name = $(this).text().trim();
+                                    });
+
+                                    // Apply name (fallback safe)
+                                    targetid.find(".Page_name").text(
+                                        name || current.replace(".html", "").replace(/_/g, " ")
+                                    );
+                                });
+                            }
+
+                        });
+                    </script>
+<script src="assets/js/common_js/image_uploader.js"></script>
+</body></html>
